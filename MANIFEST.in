@@ -1,0 +1,5 @@
+include requirements.txt
+include ragcore/api/requirements.txt
+recursive-include ragcore/api/webui *
+recursive-include ragcore/api/static *
+recursive-include prompts/samples *

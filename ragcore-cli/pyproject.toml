@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragcore-cli"
+# Released in lockstep with ragcore: scripts/release/set_version.py writes
+# the same version into ragcore_cli/_version.py and ragcore/_version.py.
+dynamic = ["version"]
+description = "REST client and `ragcore` command-line tool for a running RAGCore server"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Environment :: Console",
+]
+# Never add ragcore or anything of the server stack here: this
+# distribution exists so the CLI installs without them.
+dependencies = [
+    "aiohttp",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=2.0,<3",
+]
+
+[project.scripts]
+ragcore = "ragcore_cli.cli:main"
+ragcore-mcp = "ragcore_cli.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["ragcore_cli", "ragcore_cli.*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "ragcore_cli._version.__version__"}

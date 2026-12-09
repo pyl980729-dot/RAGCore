@@ -1,0 +1,52 @@
+{
+  "test_cases": [
+    {
+      "case_id": "mh-q1",
+      "question": "去上海出差 3 天，住宿、市内交通和餐饮补贴三项合计能报多少？",
+      "ground_truth": "上海属于一线城市，住宿每晚不超过 600 元，3 晚为 1800 元；市内交通每日补贴 80 元，3 天为 240 元；餐饮补贴每人每天 100 元，出发和返程当日均计入，3 天为 300 元。三项合计 2340 元。",
+      "project": "xinghai_travel_policy"
+    },
+    {
+      "case_id": "mh-q2",
+      "question": "去成都出差 2 晚，每晚最多能报多少住宿费？超出标准怎么办？",
+      "ground_truth": "成都属于二线城市，每晚住宿费不超过 450 元。住宿费凭发票实报实销，超出标准的部分由员工自理。",
+      "project": "xinghai_travel_policy"
+    },
+    {
+      "case_id": "mh-q3",
+      "question": "从北京去广州，单程高铁要坐 7 小时，可以坐一等座吗？",
+      "ground_truth": "可以。城际出行优先选择高铁二等座或飞机经济舱；单程乘车时间超过 6 小时的，可以乘坐高铁一等座。未经批准不得乘坐商务座或头等舱。",
+      "project": "xinghai_travel_policy"
+    },
+    {
+      "case_id": "mh-q4",
+      "question": "一笔 15000 元的报销要走哪些审批？如果超过 20000 元呢？",
+      "ground_truth": "单笔报销不超过 5000 元由部门经理审批；超过 5000 元需部门总监与财务总监双签，因此 15000 元需要部门总监和财务总监双签。超过 20000 元还需 CEO 审批。所有审批均在 OA 系统中完成。",
+      "project": "xinghai_travel_policy"
+    },
+    {
+      "case_id": "mh-q5",
+      "question": "出差回来后最晚什么时候提交报销单？逾期提交要补什么材料？",
+      "ground_truth": "应在出差结束后 15 个工作日内提交报销单。逾期提交的，需附部门总监签字的书面说明，否则财务共享中心有权退回。",
+      "project": "xinghai_travel_policy"
+    },
+    {
+      "case_id": "mh-q6",
+      "question": "出差前想借 8000 元，最多能借多少？需要提前几个工作日申请？",
+      "ground_truth": "差旅借款不超过预计差旅费的 80%。借 8000 元意味着预计差旅费至少为 10000 元。须在出发前 3 个工作日在 OA 提交申请，借款在报销时自动冲抵。",
+      "project": "xinghai_travel_policy"
+    },
+    {
+      "case_id": "mh-q7",
+      "question": "和客户商务宴请，人均标准是多少？需要提前做什么？",
+      "ground_truth": "与客户同行的商务宴请须提前在 OA 报备，人均标准不超过 300 元。员工不得报销个人消费、礼品及娱乐费用。",
+      "project": "xinghai_travel_policy"
+    },
+    {
+      "case_id": "mh-q8",
+      "question": "住宿费超出标准的部分由谁承担？报销住宿费需要什么凭证？",
+      "ground_truth": "住宿费超出标准的部分由员工自理。住宿费凭发票实报实销。",
+      "project": "xinghai_travel_policy"
+    }
+  ]
+}

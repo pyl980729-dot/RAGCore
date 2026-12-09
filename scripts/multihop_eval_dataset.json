@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q1",
+    "question": "去上海出差 3 天，住宿、市内交通和餐饮补贴三项合计能报多少？",
+    "expected_entities": ["上海", "住宿标准", "市内交通每日补贴", "餐饮补贴"],
+    "note": "three rules in three different sections; arithmetic combines them"
+  },
+  {
+    "id": "q2",
+    "question": "去成都出差 2 晚，每晚最多能报多少住宿费？超出标准怎么办？",
+    "expected_entities": ["成都", "二线城市", "住宿标准", "发票"],
+    "note": "city tier inference + over-cap rule"
+  },
+  {
+    "id": "q3",
+    "question": "从北京去广州，单程高铁要坐 7 小时，可以坐一等座吗？",
+    "expected_entities": ["北京", "广州", "高铁一等座", "高铁二等座"],
+    "note": "duration threshold decides the seat class"
+  },
+  {
+    "id": "q4",
+    "question": "一笔 15000 元的报销要走哪些审批？如果超过 20000 元呢？",
+    "expected_entities": ["审批流程", "部门经理", "部门总监", "财务总监", "CEO"],
+    "note": "two approval tiers in one question"
+  },
+  {
+    "id": "q5",
+    "question": "出差回来后最晚什么时候提交报销单？逾期提交要补什么材料？",
+    "expected_entities": ["报销时限", "报销单", "书面说明", "部门总监"],
+    "note": "deadline plus the exception path"
+  },
+  {
+    "id": "q6",
+    "question": "出差前想借 8000 元，最多能借多少？需要提前几个工作日申请？",
+    "expected_entities": ["借款规定", "预计差旅费", "OA系统"],
+    "note": "percentage cap plus lead time"
+  },
+  {
+    "id": "q7",
+    "question": "和客户商务宴请，人均标准是多少？需要提前做什么？",
+    "expected_entities": ["商务宴请", "商务宴请人均标准", "客户", "OA系统"],
+    "note": "per-head cap plus pre-approval requirement"
+  },
+  {
+    "id": "q8",
+    "question": "住宿费超出标准的部分由谁承担？报销住宿费需要什么凭证？",
+    "expected_entities": ["住宿标准", "住宿费限额", "员工", "发票"],
+    "note": "responsibility and evidence requirements"
+  }
+]

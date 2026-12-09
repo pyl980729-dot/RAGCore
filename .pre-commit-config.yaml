@@ -1,0 +1,28 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^ragcore/api/webui/
+      - id: end-of-file-fixer
+        exclude: ^ragcore/api/webui/
+      - id: requirements-txt-fixer
+        exclude: ^ragcore/api/webui/
+
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.17
+    hooks:
+      - id: ruff-format
+        exclude: ^ragcore/api/webui/
+      - id: ruff
+        args: [--fix, --ignore=E402]
+        exclude: ^ragcore/api/webui/
+
+
+  - repo: https://github.com/mgedmin/check-manifest
+    rev: "0.51"
+    hooks:
+      - id: check-manifest
+        stages: [manual]
+        exclude: ^ragcore/api/webui/

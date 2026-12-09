@@ -1,0 +1,17 @@
+{{- if eq (include "ragcore.workloadKind" .) "Deployment" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "ragcore.fullname" . }}
+  labels:
+    {{- include "ragcore.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "ragcore.selectorLabels" . | nindent 6 }}
+  template:
+    {{- include "ragcore.podTemplate" . | nindent 4 }}
+  strategy:
+    {{- toYaml .Values.updateStrategy | nindent 4 }}
+{{- end }}
