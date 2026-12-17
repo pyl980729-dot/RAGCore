@@ -24,7 +24,7 @@ dependencies = [
     # rewrites this pin). In a checkout it resolves to ./ragcore-cli through
     # the uv workspace below.
     "ragcore-cli==1.5.9",
-    "google-api-core>=2.0.0,<3.0.0",
+    "google-api-core>=2.46.0,<3.0.0",
     # The 2.0.0 floor is a resolver guard, not an API requirement: google-genai
     # 2.x caps tenacity (<9.2.0 as of 2.34), and without the floor a tenacity
     # bump makes uv silently fall back to google-genai 1.x, which predates its
@@ -78,7 +78,7 @@ api = [
     "nano-vectordb",
     "networkx",
     "numpy>=1.24.0,<3.0.0",
-    "openai>=2.0.0,<4.0.0",
+    "openai>=3.66.0,<4.0.0",
     # Both pandas 2.x and 3.x are accepted. Only the Excel branch of
     # aexport_data uses pandas (DataFrame/ExcelWriter/to_excel), all of
     # which are unchanged in 3.x.
@@ -97,7 +97,7 @@ api = [
     # 3.2.0 is the minimum pandas 3.x declares for its xlsxwriter Excel
     # engine (pandas.compat._optional.VERSIONS).
     "xlsxwriter>=3.2.0",
-    "google-api-core>=2.0.0,<3.0.0",
+    "google-api-core>=2.46.0,<3.0.0",
     "google-genai>=2.0.0,<3.0.0",
     # API-specific dependencies
     "aiofiles",
@@ -168,15 +168,15 @@ offline-storage = [
 
 offline-llm = [
     # LLM provider dependencies
-    "openai>=2.0.0,<4.0.0",
-    "anthropic>=0.18.0,<3.0.0",
+    "openai>=3.66.0,<4.0.0",
+    "anthropic>=2.18.0,<3.0.0",
     "ollama>=0.5.4,<1.0.0",
     "zai-sdk>=0.2.3,<1.0.0",
     "aioboto3>=12.0.0,<16.0.0",
     "voyageai>=0.3.7,<1.0.0",
     "llama-index>=0.14.0,<1.0.0",  # Updated to ensure compatibility with openai 2.x
     "llama-index-llms-openai>=0.6.12",  # Explicitly require version that supports openai 2.x
-    "google-api-core>=2.0.0,<3.0.0",
+    "google-api-core>=2.46.0,<3.0.0",
     "google-genai>=2.0.0,<3.0.0",
 ]
 
