@@ -52,7 +52,7 @@ dependencies = [
     "tiktoken>=0.7.0",
     # 3.2.0 is the minimum pandas 3.x declares for its xlsxwriter Excel
     # engine (pandas.compat._optional.VERSIONS).
-    "xlsxwriter>=3.2.0",
+    "xlsxwriter>=3.3.7",
 ]
 
 [project.optional-dependencies]
@@ -65,7 +65,7 @@ pytest = [
     "pytest-xdist>=3.6.0",  # local `-n auto` full-suite runs; see AGENTS.md
     "pre-commit",
     "ruff",
-    "httpx2>=2.0.0",  # starlette>=1.3 testclient prefers httpx2 over httpx
+    "httpx2>=2.18.1",  # starlette>=1.3 testclient prefers httpx2 over httpx
     "mcp>=2.0,<3",    # offline tests for ragcore-cli[mcp]
     "python-dotenv>=1.2.0",
 ]
@@ -96,7 +96,7 @@ api = [
     "tiktoken>=0.7.0",
     # 3.2.0 is the minimum pandas 3.x declares for its xlsxwriter Excel
     # engine (pandas.compat._optional.VERSIONS).
-    "xlsxwriter>=3.2.0",
+    "xlsxwriter>=3.3.7",
     "google-api-core>=2.0.0,<3.0.0",
     "google-genai>=2.0.0,<3.0.0",
     # API-specific dependencies
@@ -107,12 +107,12 @@ api = [
     "httpcore",
     "httpx>=0.28.1",
     "jiter",
-    "bcrypt>=4.0.0",
+    "bcrypt>=5.1.0",
     "psutil",
     "PyJWT>=2.15.0,<3.0.0",        # security floor: GHSA-ffc3-869f-jxw9 and 13 other PyJWT advisories
     # Also pypdf's AES backend for encrypted PDFs (pypdf prefers it over pycryptodome).
     "cryptography>=48.0.1",        # security floor: GHSA-537c-gmf6-5ccf
-    "python-multipart>=0.0.30",    # security floor: CVE-2026-53539
+    "python-multipart>=0.0.37",    # security floor: CVE-2026-53539
     "starlette>=1.3.1,<2",         # security floor: CVE-2026-54283 / CVE-2026-48818 (transitive via fastapi)
     "pytz",
     "uvicorn",
@@ -120,7 +120,7 @@ api = [
     "gunicorn",
     # Document processing dependencies (required for API document upload functionality)
     "openpyxl>=3.0.0,<4.0.0",      # XLSX processing
-    "pypdf>=6.21.4",                # PDF processing
+    "pypdf>=7.4.0",                # PDF processing
     "python-docx>=1.1.2,<2.0.0",  # DOCX processing
     "python-pptx>=0.6.21,<2.0.0",  # PPTX processing
     "cairosvg>=2.5.0,<3.0.0",      # SVG->PNG rasterization for native markdown images
@@ -140,7 +140,7 @@ api = [
     # and re-validating smart_heading. Patch releases are vetted by uv.lock:
     # 3.8.14 and 3.8.15 shipped neither a cp314 wheel nor an sdist, which the
     # CI Python 3.14 leg's `uv sync --locked` catches at lock-update time.
-    "spacy>=3.8,<3.9",
+    "spacy>=3.8.21,<3.9",
     # zh_core_web_sm's tokenizer backend (the model wheel requires it but does
     # not bundle it). Declared here so uv.lock and `uv sync` own it instead of
     # leaving it unmanaged next to the model wheels. Exact pin, like the
@@ -158,7 +158,7 @@ offline-storage = [
     "faiss-cpu>=1.7.0,<2.0.0",
     "redis>=5.0.1,<9.0.0",
     "neo4j>=5.0.0,<7.0.0",
-    "pymilvus>=2.6.2,<4.0.0",
+    "pymilvus>=3.0.5,<4.0.0",
     "pymongo>=4.0.0,<5.0.0",
     "asyncpg>=0.31.0,<1.0.0",
     "pgvector>=0.4.2,<1.0.0",
@@ -173,7 +173,7 @@ offline-llm = [
     "ollama>=0.5.4,<1.0.0",
     "zai-sdk>=0.2.3,<1.0.0",
     "aioboto3>=12.0.0,<16.0.0",
-    "voyageai>=0.3.7,<1.0.0",
+    "voyageai>=0.6.1,<1.0.0",
     "llama-index>=0.14.0,<1.0.0",  # Updated to ensure compatibility with openai 2.x
     "llama-index-llms-openai>=0.6.12",  # Explicitly require version that supports openai 2.x
     "google-api-core>=2.0.0,<3.0.0",
@@ -192,7 +192,7 @@ test = [
     "pytest-xdist>=3.6.0",  # local `-n auto` full-suite runs; see AGENTS.md
     "pre-commit",
     "ruff",
-    "httpx2>=2.0.0",  # starlette>=1.3 testclient prefers httpx2 over httpx
+    "httpx2>=2.18.1",  # starlette>=1.3 testclient prefers httpx2 over httpx
     "mcp>=2.0,<3",    # offline tests for ragcore-cli[mcp]
     "python-dotenv>=1.2.0",
 ]
@@ -207,7 +207,7 @@ evaluation = [
 
 observability = [
     # LLM observability and tracing dependencies
-    "langfuse>=3.8.1",
+    "langfuse>=5.3.0",
 ]
 
 [project.scripts]
